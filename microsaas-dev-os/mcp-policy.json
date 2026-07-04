@@ -1,0 +1,29 @@
+{
+  "_comment": "v1.5.0 Silent-safety policy for eo STUDENT PROJECTS. Primary value: catch leaked secrets in code (a pasted LIVE Stripe / OpenAI / Anthropic / AWS key is the classic student mistake) before /7-eo-ship. No MCP-server policing — students add their own servers. Folded silently into /4-eo-review; .env and .env.example are excluded.",
+  "schema": "eo-safety/v1",
+  "secretPatterns": [
+    { "id": "stripe-live", "re": "sk_live_[0-9A-Za-z]{20,}", "severity": "high", "message": "LIVE Stripe secret key in code — move it to .env NOW and rotate it" },
+    { "id": "stripe-test", "re": "sk_test_[0-9A-Za-z]{20,}", "severity": "medium", "message": "Stripe test secret key in code — move to .env" },
+    { "id": "openai-key", "re": "sk-[A-Za-z0-9]{40,}", "severity": "high", "message": "OpenAI secret key in code — move to .env" },
+    { "id": "openai-proj-key", "re": "sk-proj-[A-Za-z0-9_-]{20,}", "severity": "high", "message": "OpenAI project key in code — move to .env" },
+    { "id": "anthropic-key", "re": "sk-ant-[A-Za-z0-9_-]{20,}", "severity": "high", "message": "Anthropic API key in code — move to .env" },
+    { "id": "aws-access-key", "re": "\\bAKIA[0-9A-Z]{16}\\b", "severity": "high", "message": "AWS access key id in code" },
+    { "id": "google-api-key", "re": "\\bAIza[0-9A-Za-z_-]{35}\\b", "severity": "high", "message": "Google API key in code" },
+    { "id": "github-pat", "re": "\\bghp_[0-9A-Za-z]{36}\\b", "severity": "high", "message": "GitHub personal access token in code" },
+    { "id": "slack-token", "re": "xox[baprs]-[0-9A-Za-z-]{10,}", "severity": "high", "message": "Slack token in code" },
+    { "id": "private-key-block", "re": "-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----", "severity": "high", "message": "embedded private key" },
+    { "id": "hardcoded-credential", "re": "\\b(api[_-]?key|secret[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret|private[_-]?key|password|passwd)\\b\\s*[:=]\\s*[\"'][A-Za-z0-9_]{16,}[\"']", "severity": "medium", "message": "hardcoded credential assignment — use an env var", "flags": "i" }
+  ],
+  "dangerousPatterns": [
+    { "id": "rm-rf-root", "re": "rm\\s+-[a-z]*r[a-z]*f?\\s+(/|~|\\$HOME)", "severity": "high", "message": "recursive delete of root/home", "flags": "i" },
+    { "id": "eval-call", "re": "\\beval\\s*\\(", "severity": "medium", "message": "eval() — code-injection risk" },
+    { "id": "child-exec", "re": "\\b(execSync|exec)\\s*\\(", "severity": "low", "message": "shell exec — ensure the input is never user-controlled" },
+    { "id": "document-write", "re": "document\\.write\\s*\\(", "severity": "low", "message": "document.write — XSS risk / blocks rendering" }
+  ],
+  "excludePaths": [
+    "mcp-policy.json",
+    "microsaas-dev-os/scripts/agent-audit.mjs",
+    "microsaas-dev-os/scripts/lib/agent-audit-core.mjs"
+  ],
+  "_excludePaths_note": "These files contain the pattern strings themselves; .env.example is auto-excluded by the scanner."
+}

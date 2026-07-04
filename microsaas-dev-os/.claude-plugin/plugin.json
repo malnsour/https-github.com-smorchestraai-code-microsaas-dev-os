@@ -1,0 +1,22 @@
+{
+  "name": "microsaas-dev-os",
+  "version": "1.5.0",
+  "description": "EO MicroSaaS Dev plugin for non-technical founders — weekend-ship MVP. v1.5.0 is an invisible-backend engine upgrade (same /1-8 chain, better outcomes): cross-project lessons recall (Memory), cost-aware tier routing — mechanical→Haiku/$0, hard→Opus (Cost/Speed), a simplify scan feeding the elegance-pause (Elegant), and a silent secret/danger audit in /4-eo-review that never flags .env (Safety). Zero-dep, 100% local, no telemetry. v1.4.3 ships the Resilient Bootstrap: /1-eo-dev-start cannot fail on legitimate EO-Brain input. Hardcoded regex validation removed; replaced with eo-brain-ingester (Python parser handling drifted headers, prose profile-settings.md, missing files, partial content, Arabic + English). Hard-refuse only on (a) EO-Brain dir missing or (b) BRD has zero AC-N.N tags. Every other gap surfaces as a blocking question for founder approval in plan-mode preview. Linear build chain 1-8 (/1-eo-dev-start → /2-eo-dev-plan → /3-eo-code → /4-eo-review → /5-eo-score → /6-eo-bridge-gaps → /7-eo-ship → /8-eo-retro) — 8 numbered steps in order across the weekend. 7 utilities un-numbered, alphabetical (/eo-debug, /eo-dev-repair, /eo-freeze, /eo-github, /eo-guide, /eo-status, /eo-unfreeze). 12 skills (added eo-brain-ingester + brd-normalizer in v1.4.3). GitHub admin via /eo-github (MCP-only). Self-scoring on ship + repair + debug. CEO-voice founder-facing artifacts. MENA-specific checks (Arabic RTL, mobile 375px).",
+  "author": {
+    "name": "SMOrchestra.ai / Entrepreneurs Oasis MENA",
+    "email": "smorchestra.ai@gmail.com"
+  },
+  "homepage": "https://github.com/smorchestraai-code/microsaas-dev-os",
+  "repository": "https://github.com/smorchestraai-code/microsaas-dev-os",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "eo-microsaas",
+    "students",
+    "5-hat-scoring",
+    "mena",
+    "arabic-rtl",
+    "tdd",
+    "self-improvement"
+  ]
+}
